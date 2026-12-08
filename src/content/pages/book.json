@@ -12,9 +12,30 @@
     "secondaryUrl": ""
   },
   "options": [
-    { "id": "coaching", "title": "Coaching fit call", "duration": "30 min", "price": "Free", "body": "We talk about where you are, where you want to be, and whether coaching with us is the right fit.", "calLink": "" },
-    { "id": "consulting", "title": "Consulting call", "duration": "30 min", "price": "Free", "body": "Tell us about your business and what is not working. You leave with an honest read and a clear next step.", "calLink": "" },
-    { "id": "intro-offer", "title": "$5 intro coaching session", "duration": "60 min", "price": "$5", "body": "One of the limited intro spots: your first 4 coaching sessions at $5 each. Payment is taken securely when you book.", "calLink": "" }
+    {
+      "id": "coaching",
+      "title": "Coaching fit call",
+      "duration": "30 min",
+      "price": "Free",
+      "body": "We talk about where you are, where you want to be, and whether coaching with us is the right fit.",
+      "calLink": "https://cal.com/ivan-wilfried-t9yyud/tree-of-life"
+    },
+    {
+      "id": "consulting",
+      "title": "Consulting call",
+      "duration": "30 min",
+      "price": "Free",
+      "body": "Tell us about your business and what is not working. You leave with an honest read and a clear next step.",
+      "calLink": "https://cal.com/ivan-wilfried-t9yyud/tree-of-life"
+    },
+    {
+      "id": "intro-offer",
+      "title": "$5 intro coaching session",
+      "duration": "60 min",
+      "price": "$5",
+      "body": "One of the limited intro spots: your first 4 coaching sessions at $5 each. Payment is taken securely when you book.",
+      "calLink": ""
+    }
   ],
   "notConfigured": "Online booking is being set up. In the meantime, email us and we will find a time together.",
   "asideTitle": "Not sure which call to pick?",
