@@ -6,9 +6,9 @@
 backend:
   name: github
   repo: ivanngoran/tree_of_life
-  # DEMO: edits go to the demo branch, NOT to the live site.
-  # Switch to "main" when the new site goes live.
-  branch: claude/project-thread-a9jj77
+  # STAGING: edits go to the "staging" branch (staging--treeoflifeus.netlify.app),
+  # NOT to the live site. Switch to "main" when the new site goes live.
+  branch: staging
   commit_messages:
     create: "Content: create {{collection}} “{{slug}}”"
     update: "Content: update {{collection}} “{{slug}}”"
