@@ -12,7 +12,7 @@ Tu es l'agent chargé de vérifier un travail **avant** qu'il soit poussé
 3. **Formulaires** : `data-netlify="true"`, `form-name`, `bot-field`,
    champs et messages de confirmation intacts.
 4. **Booking** : logique de fuseau horaire / `utc_datetime` intacte et testée.
-5. **Visuel** : `styles.css`, `main.js`, `assets/` et textes alternatifs OK.
+5. **Visuel** : `src/styles/site.css`, `public/assets/` et textes alternatifs OK ; `npm run build` passe.
 6. **Référencement** : titres, descriptions et `sitemap.xml` cohérents si
    des pages ont été ajoutées ou renommées.
 

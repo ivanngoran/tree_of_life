@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import page from '../content/pages/about.json';
+import home from '../content/pages/home.json';
+import { md } from '../lib/md';
+const { story, name, credentials } = page;
+const why = home.why;
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero hero={page.hero} />
+
+  <section class="section-alt">
+    <div class="two-col">
+      <div>
+        <div class="section-label">{story.label}</div>
+        <h2 class="section-title">{story.title}</h2>
+        <div class="prose" set:html={md(story.body)} />
+      </div>
+      <div class="photo-frame">
+        {story.photo ? <img src={story.photo} alt={story.photoAlt} loading="lazy" /> : <span>Photo goes here</span>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tint">
+    <div class="section-label">{name.label}</div>
+    <h2 class="section-title">{name.title}</h2>
+    <div class="prose" set:html={md(name.body)} />
+  </section>
+
+  <section class="section-alt">
+    <div class="section-label">{credentials.label}</div>
+    <h2 class="section-title">{credentials.title}</h2>
+    <div class="card-grid">
+      {credentials.items.map((c) => <div class="plain-card"><h3>{c.title}</h3><p>{c.body}</p></div>)}
+    </div>
+  </section>
+
+  <section class="why-section">
+    <div class="section-label">{why.label}</div>
+    <h2 class="section-title">{why.title}</h2>
+    <div class="why-grid">
+      {why.items.map((w, i) => (
+        <div class="why-card">
+          <div class="why-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          <h3 class="why-title">{w.title}</h3>
+          <div class="why-body">{w.body}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

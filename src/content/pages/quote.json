@@ -1,0 +1,22 @@
+{
+  "seoTitle": "Request a Quote | Tree of Life Consulting",
+  "seoDescription": "Tell us about your business and what you need. We reply within 48 hours with next steps.",
+  "hero": {
+    "eyebrow": "Request a quote",
+    "title": "Tell us what you are working through.",
+    "titleAccent": "We reply within 48 hours.",
+    "body": "A few details about your business help us come back with a clear scope and price.",
+    "primaryLabel": "",
+    "primaryUrl": "",
+    "secondaryLabel": "",
+    "secondaryUrl": ""
+  },
+  "successTitle": "Request received. Thank you.",
+  "successBody": "We will get back to you within 48 hours.",
+  "submitLabel": "Request my quote",
+  "industries": ["Accounting", "Agriculture", "Automotive", "Construction", "Consulting", "Education", "Energy", "Finance and Banking", "Food and Beverage", "Government", "Healthcare", "Hospitality", "Insurance", "Legal", "Logistics and Transportation", "Manufacturing", "Marketing and Advertising", "Non-profit", "Real Estate", "Retail", "Technology", "Other"],
+  "employeeRanges": ["1-20", "21-50", "51-100", "101-500", "500+"],
+  "services": ["HR Compliance", "HR Best Practices", "HR Consulting", "Business Consulting", "Process Improvements", "Employee Productivity", "HR 101 for Leaders", "Coaching", "Other"],
+  "asideTitle": "What happens next",
+  "asideBody": "We read every request ourselves. Within 48 hours you get a reply with questions or a proposed scope and flat fee. No obligation.\n\nPrefer to talk first? [Book a free call](/book)."
+}

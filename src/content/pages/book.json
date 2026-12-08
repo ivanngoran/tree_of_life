@@ -1,0 +1,22 @@
+{
+  "seoTitle": "Book a Call | Tree of Life Consulting",
+  "seoDescription": "Book a free 30-minute fit call for coaching or consulting, or claim one of the $5 intro coaching spots. Pick a time in your own timezone.",
+  "hero": {
+    "eyebrow": "Book a call",
+    "title": "Your first step costs nothing.",
+    "titleAccent": "Pick a time that works for you.",
+    "body": "Times are shown in your own timezone. You get a confirmation email, a calendar invite, and a video link right away.",
+    "primaryLabel": "",
+    "primaryUrl": "",
+    "secondaryLabel": "",
+    "secondaryUrl": ""
+  },
+  "options": [
+    { "id": "coaching", "title": "Coaching fit call", "duration": "30 min", "price": "Free", "body": "We talk about where you are, where you want to be, and whether coaching with us is the right fit.", "calLink": "" },
+    { "id": "consulting", "title": "Consulting call", "duration": "30 min", "price": "Free", "body": "Tell us about your business and what is not working. You leave with an honest read and a clear next step.", "calLink": "" },
+    { "id": "intro-offer", "title": "$5 intro coaching session", "duration": "60 min", "price": "$5", "body": "One of the limited intro spots: your first 4 coaching sessions at $5 each. Payment is taken securely when you book.", "calLink": "" }
+  ],
+  "notConfigured": "Online booking is being set up. In the meantime, email us and we will find a time together.",
+  "asideTitle": "Not sure which call to pick?",
+  "asideBody": "Book the coaching fit call if this is about you and your growth. Book the consulting call if this is about your business or your team. Still unsure? [Send us a message](/contact)."
+}

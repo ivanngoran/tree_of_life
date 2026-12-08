@@ -1,0 +1,19 @@
+---
+import site from '../content/site.json';
+const o = site.introOffer;
+---
+{o.show && (
+  <div class="coaching-promo" id="intro-offer">
+    <div class="promo-text">
+      <div class="promo-eyebrow">{o.eyebrow}</div>
+      <div class="promo-headline">{o.headline}</div>
+      <div class="promo-sub">{o.body}</div>
+      <a href={o.buttonUrl} class="promo-cta">{o.buttonLabel}</a>
+    </div>
+    <div class="promo-price">
+      <div class="was">{o.priceLabel}</div>
+      <div class="now">{o.price}</div>
+      <div class="per">{o.per}</div>
+    </div>
+  </div>
+)}

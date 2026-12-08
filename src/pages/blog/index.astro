@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+import page from '../../content/pages/blog.json';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero hero={page.hero} />
+  <section class="section-alt">
+    {posts.length === 0 ? <p class="section-sub">{page.emptyMessage}</p> : (
+      <div class="post-list">
+        {posts.map((p) => (
+          <article class="post-card">
+            {p.data.image && <img src={p.data.image} alt="" loading="lazy" />}
+            <div class="pc-body">
+              <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+              <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
+              {p.data.description && <p>{p.data.description}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

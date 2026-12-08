@@ -1,0 +1,35 @@
+{
+  "seoTitle": "About | Tree of Life Consulting",
+  "seoDescription": "25 years of hands-on HR and human capital experience across more than 20 industries. Meet the team behind Tree of Life Consulting.",
+  "hero": {
+    "eyebrow": "About us",
+    "title": "We have done this work.",
+    "titleAccent": "In real organizations.",
+    "body": "Tree of Life Consulting was built on 25 years of hands-on HR and human capital experience across more than 20 industries.",
+    "primaryLabel": "Book a free fit call",
+    "primaryUrl": "/book",
+    "secondaryLabel": "",
+    "secondaryUrl": ""
+  },
+  "story": {
+    "label": "Our story",
+    "title": "Care for the person and the business, at the same time.",
+    "photo": "",
+    "photoAlt": "Portrait of the founder",
+    "body": "**[ Founder story goes here. ]** A few short paragraphs: what drew you to this work, the path that brought you here, and what you care about most in the people and organizations you serve.\n\nOn the consulting side, we are precise and risk-aware, because compliance, pay, and process are places where small gaps become real problems. On the coaching side, we are spacious and human, because growth needs room. Respect runs through both."
+  },
+  "name": {
+    "label": "The name",
+    "title": "Why Tree of Life, and why TLC.",
+    "body": "A tree grows because its roots and its branches are the same living thing. That is how we see people and the systems around them.\n\nThe abbreviation is on purpose too. TLC is the tender loving care we bring to clients and to their business. You are not a ticket or an account. You are a person building something, and you deserve care while you do it."
+  },
+  "credentials": {
+    "label": "Credentials",
+    "title": "Deep credentials, practical focus.",
+    "items": [
+      { "title": "HR and compliance", "body": "MPS in Global Human Resources, SHRM-SCP, GPHR, and PHR." },
+      { "title": "Process and leadership", "body": "Lean Six Sigma Black Belt and Korn Ferry Leadership Architect." },
+      { "title": "Coaching and culture", "body": "Co-Active Coaching Level 2 and Cultural Intelligence certified." }
+    ]
+  }
+}

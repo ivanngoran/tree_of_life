@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title={`${post.data.title} | Tree of Life Consulting`} description={post.data.description}>
+  <header class="page-hero">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-content">
+      <a class="slide-eyebrow" href="/blog">&larr; Blog</a>
+      <h1 class="slide-title">{post.data.title}</h1>
+      <p class="slide-body"><time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time></p>
+    </div>
+  </header>
+  <section class="section-alt">
+    {post.data.image && <img class="post-cover" src={post.data.image} alt="" />}
+    <article class="prose"><Content /></article>
+  </section>
+</Base>

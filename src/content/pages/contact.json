@@ -1,0 +1,31 @@
+{
+  "seoTitle": "Contact | Tree of Life Consulting",
+  "seoDescription": "Questions about coaching, HR 101 for Leaders, or HR consulting? Send us a message. We reply within 48 hours.",
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Let us start with a conversation.",
+    "titleAccent": "We reply within 48 hours.",
+    "body": "Tell us a little about where you are and what you are looking for.",
+    "primaryLabel": "",
+    "primaryUrl": "",
+    "secondaryLabel": "",
+    "secondaryUrl": ""
+  },
+  "interests": ["Coaching", "$5 intro coaching offer", "HR 101 for Leaders", "HR or business consulting", "Something else"],
+  "successTitle": "Message sent. Thank you.",
+  "successBody": "We read every message ourselves and reply within 48 hours.",
+  "submitLabel": "Send message",
+  "asideTitle": "Prefer to grab a time now?",
+  "asideBody": "Book a free 30-minute fit call for coaching or consulting. [Book a call](/book)",
+  "faq": {
+    "label": "Good to know",
+    "title": "Questions people ask.",
+    "items": [
+      { "question": "Is coaching the same as therapy?", "answer": "No. Coaching is forward-looking and works with you as someone already whole and capable. It is not treatment for a mental health condition. If something calls for a therapist, we will say so and help you find the right support." },
+      { "question": "What happens on a free fit call?", "answer": "We spend about thirty minutes talking through where you are and what you need. There is no pitch. If we are the right fit, we talk about next steps. If not, we will point you somewhere better." },
+      { "question": "Do you work remotely?", "answer": "Yes. Coaching and much of the consulting work happen remotely, and we work in person where it makes sense." },
+      { "question": "What does it cost?", "answer": "Clear prices, shared with you upfront. You know what happens and what it costs before we begin." },
+      { "question": "Do you work with individuals or organizations?", "answer": "Both. Individuals come for coaching. Organizations come for consulting and HR 101 for Leaders." }
+    ]
+  }
+}

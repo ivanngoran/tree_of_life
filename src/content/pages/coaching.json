@@ -1,0 +1,40 @@
+{
+  "seoTitle": "Coaching | Tree of Life Consulting",
+  "seoDescription": "Performance and professional coaching. Start with a free 30-minute fit call. First 4 sessions at $5 for a limited number of clients.",
+  "hero": {
+    "eyebrow": "Coaching Services",
+    "title": "Coaching forward.",
+    "titleAccent": "With someone who has been there.",
+    "body": "Whether you are navigating a performance challenge, stepping into leadership, or ready to grow beyond your current role, coaching with Tree of Life meets you where you are.",
+    "primaryLabel": "Book a free fit call",
+    "primaryUrl": "/book",
+    "secondaryLabel": "$5 intro offer",
+    "secondaryUrl": "#intro-offer"
+  },
+  "types": {
+    "label": "Two ways to grow",
+    "title": "Two types of coaching. One committed coach.",
+    "intro": "Coaching is not advice-giving. It is not consulting. It is a structured, confidential relationship focused entirely on your growth and what you are working through.",
+    "items": [
+      {
+        "title": "Performance Coaching",
+        "body": "Designed for employees and managers working toward defined objectives. Whether someone is on an improvement plan, stepping into a new role, or building specific skills, this approach is structured, measurable, and tied to real outcomes.",
+        "forWho": ["Employees on an improvement plan", "Managers stepping into a new role", "Anyone building a specific, measurable skill"]
+      },
+      {
+        "title": "Professional Coaching",
+        "body": "A holistic approach for leaders, high performers, and executives who want to grow beyond the title. Sessions explore the full picture of work and life, helping clients find clarity, improve balance, and lead more intentionally.",
+        "forWho": ["Leaders and executives", "High performers ready for what is next", "Anyone who wants more clarity and balance"]
+      }
+    ]
+  },
+  "steps": {
+    "label": "How it works",
+    "title": "It starts with a free call.",
+    "items": [
+      { "title": "Book a free 30-minute fit call", "body": "We talk about where you are and what you need. If we are not the right fit, we will tell you and point you somewhere better." },
+      { "title": "Get a clear plan", "body": "A plain scope and a clear price. You know what happens and what it costs before we begin." },
+      { "title": "Do the work together", "body": "Confidential sessions, paced to fit your life and your goals." }
+    ]
+  }
+}

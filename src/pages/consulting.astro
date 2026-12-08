@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Testimonials from '../components/Testimonials.astro';
+import page from '../content/pages/consulting.json';
+import home from '../content/pages/home.json';
+const { services, engage, caseStudy } = page;
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero hero={page.hero} />
+
+  {home.stats.length > 0 && (
+    <div class="stats-bar" aria-label="Industry statistics">
+      {home.stats.map((s) => (
+        <div class="stat-item"><div class="stat-num">{s.value}</div><div class="stat-label">{s.label}</div></div>
+      ))}
+    </div>
+  )}
+
+  <section class="services">
+    <div class="section-label">{services.label}</div>
+    <h2 class="section-title">{services.title}</h2>
+    <p class="section-sub">{services.intro}</p>
+    <div class="services-grid">
+      {services.items.map((item) => (
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">{item.icon}</div>
+          <h3 class="service-name">{item.name}</h3>
+          <div class="service-desc">{item.description}</div>
+          {item.tag && <span class="service-tag">{item.tag}</span>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section-label">{engage.label}</div>
+    <h2 class="section-title">{engage.title}</h2>
+    <div class="card-grid">
+      {engage.items.map((e) => <div class="plain-card"><h3>{e.title}</h3><p>{e.body}</p></div>)}
+    </div>
+  </section>
+
+  {caseStudy.show && (
+    <section class="section-tint">
+      <div class="section-label">{caseStudy.label}</div>
+      <h2 class="section-title">{caseStudy.title}</h2>
+      <div class="card-grid">
+        {caseStudy.items.map((c) => <div class="plain-card"><h3>{c.title}</h3><p>{c.body}</p></div>)}
+      </div>
+    </section>
+  )}
+
+  <Testimonials />
+</Base>

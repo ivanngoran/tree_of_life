@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import IntroOffer from '../components/IntroOffer.astro';
+import Testimonials from '../components/Testimonials.astro';
+import home from '../content/pages/home.json';
+
+const slides = home.slides;
+const { services, coaching, hr101, why } = home;
+---
+<Base title={home.seoTitle} description={home.seoDescription}>
+  <section class="carousel" aria-roledescription="carousel" aria-label="Featured services">
+    <div class="carousel-track" id="carouselTrack">
+      {slides.map((s, i) => (
+        <div class={`carousel-slide slide-${s.theme}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <div class="slide-accent-bar"></div>
+          <div class="slide-bg-shape"></div>
+          <div class="slide-content">
+            {s.eyebrow && <div class="slide-eyebrow">{s.eyebrow}</div>}
+            {s.badgeHighlight && <div class="slide-badge"><strong>{s.badgeHighlight}</strong> {s.badgeText}</div>}
+            {i === 0
+              ? <h1 class="slide-title">{s.title}{s.titleAccent && <><br /><span>{s.titleAccent}</span></>}</h1>
+              : <h2 class="slide-title">{s.title}{s.titleAccent && <><br /><span>{s.titleAccent}</span></>}</h2>}
+            {s.body && <p class="slide-body">{s.body}</p>}
+            {s.primaryLabel && <a href={s.primaryUrl} class="slide-btn">{s.primaryLabel}</a>}
+            {s.secondaryLabel && <a href={s.secondaryUrl} class="slide-btn outline">{s.secondaryLabel}</a>}
+          </div>
+        </div>
+      ))}
+    </div>
+    {slides.length > 1 && (
+      <>
+        <button class="carousel-arrow prev" id="prevBtn" type="button" aria-label="Previous slide">&#8592;</button>
+        <button class="carousel-arrow next" id="nextBtn" type="button" aria-label="Next slide">&#8594;</button>
+        <div class="carousel-dots" id="carouselDots">
+          {slides.map((_, i) => (
+            <button class:list={['dot', { active: i === 0 }]} type="button" data-index={i} aria-label={`Go to slide ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>
+          ))}
+        </div>
+      </>
+    )}
+  </section>
+
+  {home.stats.length > 0 && (
+    <div class="stats-bar" aria-label="Industry statistics">
+      {home.stats.map((s) => (
+        <div class="stat-item">
+          <div class="stat-num">{s.value}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <section class="services" id="services">
+    <div class="section-label">{services.label}</div>
+    <h2 class="section-title">{services.title}</h2>
+    <p class="section-sub">{services.intro}</p>
+    <div class="services-grid">
+      {services.items.map((item) => (
+        <div class:list={['service-card', { featured: item.featured }]}>
+          <div class="service-icon" aria-hidden="true">{item.icon}</div>
+          <h3 class="service-name">{item.url ? <a class="card-link" href={item.url}>{item.name}</a> : item.name}</h3>
+          <div class="service-desc">{item.description}</div>
+          {item.tag && <span class="service-tag">{item.tag}</span>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="coaching-section" id="coaching">
+    <div class="section-label">{coaching.label}</div>
+    <h2 class="section-title" style="color: var(--pure)">{coaching.title}</h2>
+    <p class="section-sub" style="color: rgba(224,242,233,0.72)">{coaching.intro}</p>
+    <div class="coaching-grid">
+      {coaching.items.map((c) => (
+        <div class="coaching-card">
+          <h3 class="coaching-card-title">{c.title}</h3>
+          <div class="coaching-card-body">{c.body}</div>
+        </div>
+      ))}
+    </div>
+    <IntroOffer />
+  </section>
+
+  <section class="hr101-section" id="hr101">
+    <div class="hr101-grid">
+      <div class="hr101-content">
+        <div class="section-label">{hr101.label}</div>
+        <h2 class="section-title">{hr101.title}</h2>
+        <p class="section-sub">{hr101.intro}</p>
+        <ul class="hr101-list">{hr101.points.map((p) => <li>{p}</li>)}</ul>
+        {hr101.linkLabel && <a class="text-link" href={hr101.linkUrl}>{hr101.linkLabel} &rarr;</a>}
+      </div>
+      <div class="hr101-card">
+        <h3 class="hr101-card-title">{hr101.cardTitle}</h3>
+        <div class="hr101-card-sub">{hr101.cardIntro}</div>
+        <div class="hr101-topics">{hr101.topics.map((t) => <div class="hr101-topic">{t}</div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-section" id="about">
+    <div class="section-label">{why.label}</div>
+    <h2 class="section-title">{why.title}</h2>
+    <p class="section-sub">{why.intro}</p>
+    <div class="why-grid">
+      {why.items.map((w, i) => (
+        <div class="why-card">
+          <div class="why-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          <h3 class="why-title">{w.title}</h3>
+          <div class="why-body">{w.body}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Testimonials />
+</Base>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('.carousel');
+  const track = document.getElementById('carouselTrack');
+  const slides = track ? Array.from(track.children) as HTMLElement[] : [];
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.dot'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let timer: number | undefined;
+
+  function goTo(index: number) {
+    if (!track || slides.length === 0) return;
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    slides.forEach((s, i) => {
+      s.setAttribute('aria-hidden', String(i !== current));
+      s.querySelectorAll('a').forEach((a) => (i === current ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+      if (i === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  const stop = () => window.clearInterval(timer);
+  const start = () => { stop(); if (!reduce && slides.length > 1) timer = window.setInterval(() => goTo(current + 1), 5500); };
+
+  if (slides.length > 1) {
+    goTo(0);
+    document.getElementById('nextBtn')?.addEventListener('click', () => { goTo(current + 1); start(); });
+    document.getElementById('prevBtn')?.addEventListener('click', () => { goTo(current - 1); start(); });
+    dots.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.dataset.index)); start(); }));
+    carousel?.addEventListener('mouseenter', stop);
+    carousel?.addEventListener('mouseleave', start);
+    carousel?.addEventListener('focusin', stop);
+    carousel?.addEventListener('focusout', start);
+    carousel?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+    start();
+  }
+</script>

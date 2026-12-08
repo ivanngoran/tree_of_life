@@ -1,0 +1,18 @@
+---
+interface Hero {
+  eyebrow?: string; title: string; titleAccent?: string; body?: string;
+  primaryLabel?: string; primaryUrl?: string; secondaryLabel?: string; secondaryUrl?: string;
+}
+const { hero } = Astro.props as { hero: Hero };
+---
+<header class="page-hero">
+  <div class="slide-accent-bar"></div>
+  <div class="slide-bg-shape" style="background: var(--pine)"></div>
+  <div class="slide-content">
+    {hero.eyebrow && <div class="slide-eyebrow">{hero.eyebrow}</div>}
+    <h1 class="slide-title">{hero.title}{hero.titleAccent && <><br /><span>{hero.titleAccent}</span></>}</h1>
+    {hero.body && <p class="slide-body">{hero.body}</p>}
+    {hero.primaryLabel && <a href={hero.primaryUrl} class="slide-btn">{hero.primaryLabel}</a>}
+    {hero.secondaryLabel && <a href={hero.secondaryUrl} class="slide-btn outline">{hero.secondaryLabel}</a>}
+  </div>
+</header>

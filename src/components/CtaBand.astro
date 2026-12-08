@@ -1,0 +1,13 @@
+---
+import site from '../content/site.json';
+const c = site.ctaBand;
+---
+<section class="cta-section" aria-labelledby="cta-title">
+  <div class="section-label">{c.label}</div>
+  <h2 class="section-title" id="cta-title">{c.title}</h2>
+  <p class="section-sub">{c.body}</p>
+  <div class="cta-buttons">
+    {c.primaryLabel && <a href={c.primaryUrl} class="btn-primary">{c.primaryLabel}</a>}
+    {c.secondaryLabel && <a href={c.secondaryUrl} class="btn-secondary">{c.secondaryLabel}</a>}
+  </div>
+</section>

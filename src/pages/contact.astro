@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FormSuccess from '../components/FormSuccess.astro';
+import page from '../content/pages/contact.json';
+import site from '../content/site.json';
+import { md } from '../lib/md';
+---
+<Base title={page.seoTitle} description={page.seoDescription} showCta={false}>
+  <PageHero hero={page.hero} />
+
+  <section class="section-alt">
+    <div class="two-col">
+      <div>
+        <FormSuccess title={page.successTitle} body={page.successBody} />
+        <form class="form-card" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/contact?ok=1">
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden><label>Don’t fill this out: <input name="bot-field" /></label></p>
+          <div class="frow">
+            <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" required autocomplete="name" /></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email" /></div>
+          </div>
+          <div class="field">
+            <label for="c-interest">What are you interested in?</label>
+            <select id="c-interest" name="interest">{page.interests.map((i) => <option>{i}</option>)}</select>
+          </div>
+          <div class="field"><label for="c-message">Your message</label><textarea id="c-message" name="message" required></textarea></div>
+          <button class="btn-primary" type="submit">{page.submitLabel} &rarr;</button>
+        </form>
+      </div>
+      <aside class="aside-card">
+        <h2>{page.asideTitle}</h2>
+        <div set:html={md(page.asideBody)} />
+        <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>{site.responseTime}</p>
+      </aside>
+    </div>
+  </section>
+
+  {page.faq.items.length > 0 && (
+    <section>
+      <div class="section-label">{page.faq.label}</div>
+      <h2 class="section-title">{page.faq.title}</h2>
+      <div class="faq">
+        {page.faq.items.map((f) => (
+          <details><summary>{f.question}</summary><p>{f.answer}</p></details>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>

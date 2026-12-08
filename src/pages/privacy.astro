@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import page from '../content/pages/privacy.json';
+import { md } from '../lib/md';
+---
+<Base title={page.seoTitle} description={page.seoDescription} showCta={false}>
+  <header class="page-hero">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-content">
+      <div class="slide-eyebrow">Legal</div>
+      <h1 class="slide-title">{page.title}</h1>
+      <p class="slide-body">{page.intro}</p>
+    </div>
+  </header>
+  <section class="section-alt">
+    <p class="post-meta">Effective date: {page.effectiveDate}</p>
+    <div class="prose" style="margin-top:1rem" set:html={md(page.body)} />
+  </section>
+</Base>

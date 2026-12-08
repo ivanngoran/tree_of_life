@@ -1,0 +1,47 @@
+{
+  "seoTitle": "HR 101 for Leaders | Tree of Life Consulting",
+  "seoDescription": "The HR knowledge every manager needs but rarely gets. Workshops, advisory sessions, or individual coaching for managers and business owners.",
+  "hero": {
+    "eyebrow": "HR 101 for Leaders",
+    "title": "You became a leader.",
+    "titleAccent": "Nobody taught you HR.",
+    "body": "HR 101 for Leaders is built for managers and business owners who need to handle their people responsibilities confidently, compliantly, and without an HR department behind them.",
+    "primaryLabel": "Talk to us",
+    "primaryUrl": "/contact",
+    "secondaryLabel": "Request a quote",
+    "secondaryUrl": "/quote"
+  },
+  "outcomes": {
+    "label": "What you will be able to do",
+    "title": "The HR knowledge every manager needs but rarely gets.",
+    "intro": "HR 101 for Leaders is designed for managers, team leads, and business owners who are responsible for people but do not have an HR background or department to call on.",
+    "points": [
+      "Understand what you are legally required to do as a people manager",
+      "Handle performance conversations with confidence and documentation",
+      "Know when you can act, when you need to pause, and when to get help",
+      "Build practices that protect your people and your business",
+      "Stop making expensive mistakes out of not knowing what you did not know"
+    ]
+  },
+  "topics": {
+    "title": "Topics covered",
+    "intro": "Content is tailored to your industry and team size.",
+    "items": [
+      "Employment law basics for non-HR managers",
+      "Hiring right the first time",
+      "Performance management and documentation",
+      "How to have difficult conversations",
+      "When and how to separate employment",
+      "Building a culture that keeps good people"
+    ]
+  },
+  "formats": {
+    "label": "Formats",
+    "title": "Delivered the way your team learns best.",
+    "items": [
+      { "title": "Workshops", "body": "Live sessions for a group of managers, built around your industry, your team size, and the situations you actually face." },
+      { "title": "Advisory sessions", "body": "Focused working sessions on a real issue in front of you, with clear next steps when you leave." },
+      { "title": "Individual coaching", "body": "One-to-one support for a manager or owner who wants to build confidence and judgment over time." }
+    ]
+  }
+}

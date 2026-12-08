@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import page from '../content/pages/book.json';
+import site from '../content/site.json';
+import { md } from '../lib/md';
+
+/** Accept either a full Cal.com URL or just "user/event" and keep "user/event". */
+const toCalLink = (v: string) => v.trim().replace(/^https?:\/\/(app\.)?cal\.com\//, '').replace(/^\/+|\/+$/g, '');
+const options = page.options.map((o) => ({ ...o, calLink: toCalLink(o.calLink || '') }));
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero hero={page.hero} />
+
+  <section class="section-alt">
+    <div class="book-tabs" role="tablist" aria-label="Type of call">
+      {options.map((o, i) => (
+        <button class="book-option" type="button" role="tab" id={`tab-${o.id}`} aria-controls="cal-panel"
+          aria-selected={i === 0 ? 'true' : 'false'} data-id={o.id} data-cal-link={o.calLink}>
+          <span class="bo-title">{o.title}</span>
+          <span class="bo-meta">{o.duration} · {o.price}</span>
+          <span class="bo-body">{o.body}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="two-col">
+      <div class="cal-frame" id="cal-panel" role="tabpanel" aria-live="polite">
+        <div id="cal-inline" style="width:100%;height:100%;"></div>
+        <div class="cal-empty" id="cal-empty" hidden>
+          <p>{page.notConfigured}</p>
+          <p style="margin-top:0.8rem;"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+      </div>
+      <aside class="aside-card">
+        <h2>{page.asideTitle}</h2>
+        <div set:html={md(page.asideBody)} />
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Cal.com embed loader (official snippet, loads https://app.cal.com/embed/embed.js on first use)
+  declare global { interface Window { Cal: any } }
+  (function (C: any, A: string, L: string) {
+    const p = function (a: any, ar: any) { a.q.push(ar); };
+    const d = C.document;
+    C.Cal = C.Cal || function () {
+      const cal = C.Cal; const ar = arguments;
+      if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
+      if (ar[0] === L) {
+        const api: any = function () { p(api, arguments); };
+        const namespace = ar[1]; api.q = api.q || [];
+        if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
+        else p(cal, ar);
+        return;
+      }
+      p(cal, ar);
+    };
+  })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.book-option'));
+  const inline = document.getElementById('cal-inline')!;
+  const empty = document.getElementById('cal-empty')!;
+  let initialised = false;
+
+  function select(tab: HTMLButtonElement) {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    const link = tab.dataset.calLink || '';
+    inline.innerHTML = '';
+    if (!link) { empty.hidden = false; return; }
+    empty.hidden = true;
+    if (!initialised) {
+      window.Cal('init', { origin: 'https://cal.com' });
+      window.Cal('ui', { theme: 'light', layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#449C90' } } });
+      initialised = true;
+    }
+    window.Cal('inline', { elementOrSelector: '#cal-inline', calLink: link, layout: 'month_view' });
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => { select(t); history.replaceState(null, '', `#${t.dataset.id}`); }));
+  const fromHash = tabs.find((t) => `#${t.dataset.id}` === location.hash);
+  if (tabs.length) select(fromHash || tabs[0]);
+</script>

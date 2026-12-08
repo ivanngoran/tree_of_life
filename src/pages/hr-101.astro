@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import page from '../content/pages/hr-101.json';
+const { outcomes, topics, formats } = page;
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero hero={page.hero} />
+
+  <section class="hr101-section">
+    <div class="hr101-grid">
+      <div class="hr101-content">
+        <div class="section-label">{outcomes.label}</div>
+        <h2 class="section-title">{outcomes.title}</h2>
+        <p class="section-sub">{outcomes.intro}</p>
+        <ul class="hr101-list">{outcomes.points.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div class="hr101-card">
+        <h3 class="hr101-card-title">{topics.title}</h3>
+        <div class="hr101-card-sub">{topics.intro}</div>
+        <div class="hr101-topics">{topics.items.map((t) => <div class="hr101-topic">{t}</div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section-label">{formats.label}</div>
+    <h2 class="section-title">{formats.title}</h2>
+    <div class="card-grid">
+      {formats.items.map((f) => (
+        <div class="plain-card"><h3>{f.title}</h3><p>{f.body}</p></div>
+      ))}
+    </div>
+  </section>
+</Base>
