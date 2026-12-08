@@ -31,10 +31,10 @@
     {
       "id": "intro-offer",
       "title": "$5 intro coaching session",
-      "duration": "60 min",
+      "duration": "30 min",
       "price": "$5",
-      "body": "One of the limited intro spots: your first 4 coaching sessions at $5 each. Payment is taken securely when you book.",
-      "calLink": ""
+      "body": "One of the limited intro spots: your first 4 coaching sessions at $5 each. Pick a time and we confirm the details with you.",
+      "calLink": "https://cal.com/ivan-wilfried-t9yyud/tree-of-life"
     }
   ],
   "notConfigured": "Online booking is being set up. In the meantime, email us and we will find a time together.",
