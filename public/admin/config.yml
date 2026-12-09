@@ -15,8 +15,9 @@ backend:
     uploadMedia: "Content: upload “{{path}}”"
     deleteMedia: "Content: delete “{{path}}”"
 
-site_url: https://treeoflife-consulting.com
-display_url: https://treeoflife-consulting.com
+# Change both to https://treeoflife-consulting.com at launch
+site_url: https://treeoflife.izi-corp.net
+display_url: https://treeoflife.izi-corp.net
 logo:
   src: /assets/logo-mark.png
 media_folder: public/uploads

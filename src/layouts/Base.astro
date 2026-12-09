@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import site from '../content/site.json';
 import CtaBand from '../components/CtaBand.astro';
+import { isOfficial } from '../lib/env';
 
 interface Props {
   title: string;
@@ -22,6 +23,7 @@ const nav = [
 ];
 const isCurrent = (url: string) => (path === url || path.startsWith(url + '/') ? 'page' : undefined);
 const year = new Date().getFullYear();
+const noindex = !isOfficial(Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -30,6 +32,7 @@ const year = new Date().getFullYear();
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
