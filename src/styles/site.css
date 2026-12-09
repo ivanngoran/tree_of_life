@@ -795,3 +795,7 @@ section.carousel { padding: 0; }
 .slide-title, .slide-badge strong, .promo-text .promo-headline, .promo-price .now,
 .nav-cta, .promo-cta, .slide-cedar .slide-btn, .carousel-arrow, button.btn-primary, a.btn-primary { color: #fff !important; }
 .hr101-card, .coaching-section { color: #fff; }
+
+/* Discreet link to the content editor, bottom of every page */
+.footer-admin { margin-left: 1rem; color: rgba(224,242,233,0.35); text-decoration: underline; text-underline-offset: 2px; }
+.footer-admin:hover { color: var(--honeydew); }

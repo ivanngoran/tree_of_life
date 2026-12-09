@@ -97,7 +97,10 @@ const noindex = !isOfficial(Astro.site);
     </div>
     <div class="footer-bottom">
       <div class="footer-copy">© {year} {site.name.replace(/\.$/, '')}. All rights reserved.</div>
-      {site.location && <div class="footer-copy">{site.location}</div>}
+      <div class="footer-copy">
+        {site.location && <span>{site.location}</span>}
+        <a class="footer-admin" href="/admin/" rel="nofollow" title="Edit the site">Edit site</a>
+      </div>
     </div>
   </footer>
 
