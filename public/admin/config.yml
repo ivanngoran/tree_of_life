@@ -6,9 +6,8 @@
 backend:
   name: github
   repo: ivanngoran/tree_of_life
-  # STAGING: edits go to the "staging" branch (staging--treeoflifeus.netlify.app),
-  # NOT to the live site. Switch to "main" when the new site goes live.
-  branch: staging
+  # Each save is committed to main and published automatically by Netlify.
+  branch: main
   commit_messages:
     create: "Content: create {{collection}} “{{slug}}”"
     update: "Content: update {{collection}} “{{slug}}”"
