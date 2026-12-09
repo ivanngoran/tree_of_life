@@ -37,6 +37,17 @@ HR 101 for Leaders. Built with **Astro**, content editable by the owner in
 3. Each save is a commit on the branch set in `public/admin/config.yml`
    (`backend.branch`); Netlify rebuilds the site in about a minute.
 
+## Domains
+
+- Staging: `https://treeoflife.izi-corp.net` (Netlify primary domain today).
+- Official: `https://treeoflife-consulting.com`.
+
+The site address comes from Netlify's `URL` variable at build time (canonical
+links, sitemap). On any domain other than the official one, pages get
+`noindex` and `robots.txt` blocks crawlers. At launch: set the official domain
+as primary in Netlify and update `site_url` / `display_url` in
+`public/admin/config.yml`.
+
 ## Local development
 
 ```bash
