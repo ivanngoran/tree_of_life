@@ -1,0 +1,181 @@
+{
+  "seoTitle": "Tree of Life Consulting, LLC. | HR + Coaching + Leadership",
+  "seoDescription": "HR consulting, coaching, and HR 101 for Leaders. 25 years of real-world HR experience for businesses of all sizes.",
+  "slides": [
+    {
+      "theme": "green",
+      "eyebrow": "Coaching Services",
+      "title": "Coaching forward.",
+      "titleAccent": "With someone who has been there.",
+      "body": "Whether you are navigating a performance challenge, stepping into leadership, or ready to grow beyond your current role, coaching with Tree of Life meets you where you are.",
+      "primaryLabel": "Explore coaching",
+      "primaryUrl": "/coaching",
+      "secondaryLabel": "$5 intro offer",
+      "secondaryUrl": "/coaching#intro-offer",
+      "badgeHighlight": "",
+      "badgeText": ""
+    },
+    {
+      "theme": "dark",
+      "eyebrow": "HR + Business Consulting",
+      "title": "HR that protects your business",
+      "titleAccent": "and supports your people.",
+      "body": "From I-9 compliance and wage and hour audits to employee relations and leadership development, we bring 25 years of real-world HR experience to businesses of all sizes.",
+      "primaryLabel": "See all services",
+      "primaryUrl": "/consulting",
+      "secondaryLabel": "Get a quote",
+      "secondaryUrl": "/quote",
+      "badgeHighlight": "",
+      "badgeText": ""
+    },
+    {
+      "theme": "green",
+      "eyebrow": "HR 101 for Leaders",
+      "title": "You became a leader.",
+      "titleAccent": "Nobody taught you HR.",
+      "body": "HR 101 for Leaders is built for managers and business owners who need to handle their people responsibilities confidently, compliantly, and without an HR department behind them.",
+      "primaryLabel": "Learn more",
+      "primaryUrl": "/hr-101",
+      "secondaryLabel": "Talk to us",
+      "secondaryUrl": "/contact",
+      "badgeHighlight": "",
+      "badgeText": ""
+    },
+    {
+      "theme": "cedar",
+      "eyebrow": "Limited Availability",
+      "title": "Real coaching.",
+      "titleAccent": "At a price that opens the door.",
+      "body": "As I build my coaching practice and log hours, I am opening a limited number of spots at just $5 per session. Each session starts with a complimentary 30-minute fit call. First 10 people only.",
+      "primaryLabel": "Claim your spot",
+      "primaryUrl": "/book#intro-offer",
+      "secondaryLabel": "",
+      "secondaryUrl": "",
+      "badgeHighlight": "$5",
+      "badgeText": "per session for your first 4 sessions"
+    }
+  ],
+  "stats": [
+    {
+      "value": "76%",
+      "label": "of Form I-9s contain at least one fineable error"
+    },
+    {
+      "value": "30%",
+      "label": "minimum cost of turnover as a share of employee salary"
+    },
+    {
+      "value": "10%",
+      "label": "added hiring cost from a poor company reputation"
+    }
+  ],
+  "services": {
+    "label": "What we do",
+    "title": "Services built around your business",
+    "intro": "We listen first. Every engagement is tailored to what your business actually needs, not a package you have to fit yourself into.",
+    "items": [
+      {
+        "icon": "🌿",
+        "name": "Coaching",
+        "description": "Performance coaching for employees building skills toward a goal. Professional coaching for leaders ready to grow beyond the role. Both start with a free 30-minute fit call.",
+        "tag": "Now accepting clients",
+        "featured": true,
+        "url": "/coaching"
+      },
+      {
+        "icon": "🎯",
+        "name": "HR Best Practices",
+        "description": "Connect your HR strategy to your business goals. Build a hiring, performance, and culture foundation that limits exposure and supports growth.",
+        "tag": "Strategy",
+        "featured": false,
+        "url": "/consulting"
+      },
+      {
+        "icon": "💡",
+        "name": "HR + Business Consulting",
+        "description": "Employee relations, underperformance, leadership development, turnover, payroll providers, role clarity. Guidance grounded in 25 years across diverse industries.",
+        "tag": "Advisory",
+        "featured": false,
+        "url": "/consulting"
+      },
+      {
+        "icon": "📈",
+        "name": "Employee Productivity",
+        "description": "Low output is rarely a motivation problem. We help you find the real cause and address it in a way that respects both the business and the people doing the work.",
+        "tag": "Performance",
+        "featured": false,
+        "url": "/consulting"
+      }
+    ]
+  },
+  "coaching": {
+    "label": "Coaching forward",
+    "title": "Two types of coaching. One committed coach.",
+    "intro": "Coaching is not advice-giving. It is not consulting. It is a structured, confidential relationship focused entirely on your growth and what you are working through.",
+    "items": [
+      {
+        "title": "Performance Coaching",
+        "body": "Designed for employees and managers working toward defined objectives. Whether someone is on an improvement plan, stepping into a new role, or building specific skills, this approach is structured, measurable, and tied to real outcomes."
+      },
+      {
+        "title": "Professional Coaching",
+        "body": "A holistic approach for leaders, high performers, and executives who want to grow beyond the title. Sessions explore the full picture of work and life, helping clients find clarity, improve balance, and lead more intentionally."
+      }
+    ]
+  },
+  "hr101": {
+    "label": "HR 101 for Leaders",
+    "title": "The HR knowledge every manager needs but rarely gets.",
+    "intro": "HR 101 for Leaders is designed for managers, team leads, and business owners who are responsible for people but do not have an HR background or department to call on.",
+    "points": [
+      "Understand what you are legally required to do as a people manager",
+      "Handle performance conversations with confidence and documentation",
+      "Know when you can act, when you need to pause, and when to get help",
+      "Build practices that protect your people and your business",
+      "Stop making expensive mistakes out of not knowing what you did not know"
+    ],
+    "cardTitle": "Topics covered",
+    "cardIntro": "Content is tailored to your industry and team size. Delivered as workshops, advisory sessions, or individual coaching.",
+    "topics": [
+      "Employment law basics for non-HR managers",
+      "Hiring right the first time",
+      "Performance management and documentation",
+      "How to have difficult conversations",
+      "When and how to separate employment",
+      "Building a culture that keeps good people"
+    ],
+    "linkLabel": "Explore HR 101 for Leaders",
+    "linkUrl": "/hr-101"
+  },
+  "why": {
+    "label": "Why work with us",
+    "title": "We have done this work. In real organizations.",
+    "intro": "Tree of Life Consulting was built on 25 years of hands-on HR and human capital experience across more than 20 industries.",
+    "items": [
+      {
+        "title": "We listen before we advise",
+        "body": "Every engagement starts with understanding your business, your people, and your specific situation. No prepackaged playbooks."
+      },
+      {
+        "title": "Deep credentials, practical focus",
+        "body": "SHRM-SCP, GPHR, PHR, Lean Six Sigma Black Belt, Korn Ferry Leadership Architect, Cultural Intelligence certified. We bring rigor without jargon."
+      },
+      {
+        "title": "Available for one call or ongoing support",
+        "body": "We work with businesses that need a quick consult, a specific project, and organizations that want a long-term HR partner."
+      },
+      {
+        "title": "Industry experience that spans your world",
+        "body": "Healthcare, retail, technology, non-profit, finance, construction. If your industry has employees, we have worked in it."
+      },
+      {
+        "title": "Responsive and accountable",
+        "body": "We respond within 48 hours. Every time. Because HR issues do not wait for a convenient moment."
+      },
+      {
+        "title": "A partner, not a vendor",
+        "body": "We are invested in your outcomes. When your business does better, your people do better. That is why we do this work."
+      }
+    ]
+  }
+}

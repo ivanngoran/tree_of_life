@@ -1,0 +1,424 @@
+# ─────────────────────────────────────────────────────────────
+# Sveltia CMS — content editor for treeoflife-consulting.com
+# Open /admin on the site, sign in with GitHub, edit, then "Save".
+# Each save is a commit to the branch below; Netlify rebuilds the site.
+# ─────────────────────────────────────────────────────────────
+backend:
+  name: github
+  repo: ivanngoran/tree_of_life
+  # Each save is committed to main and published automatically by Netlify.
+  branch: main
+  commit_messages:
+    create: "Content: create {{collection}} “{{slug}}”"
+    update: "Content: update {{collection}} “{{slug}}”"
+    delete: "Content: delete {{collection}} “{{slug}}”"
+    uploadMedia: "Content: upload “{{path}}”"
+    deleteMedia: "Content: delete “{{path}}”"
+
+site_url: https://treeoflife-consulting.com
+display_url: https://treeoflife-consulting.com
+logo:
+  src: /assets/logo-mark.png
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  # ═════════════════ PAGES ═════════════════
+  - name: pages
+    label: "Pages"
+    label_singular: "Page"
+    description: "The text of each page of the site."
+    icon: description
+    files:
+      - name: home
+        label: "Home"
+        file: src/content/pages/home.json
+        fields:
+          - &seoTitle { label: "Browser tab title (SEO)", name: seoTitle, widget: string }
+          - &seoDescription { label: "Google description (SEO)", name: seoDescription, widget: text, required: false, hint: "About 150 characters." }
+          - label: "Carousel slides"
+            name: slides
+            widget: list
+            summary: "{{fields.eyebrow}} — {{fields.title}}"
+            fields:
+              - { label: "Color", name: theme, widget: select, options: [{ label: "Green", value: green }, { label: "Dark green", value: dark }, { label: "Red (promo)", value: cedar }], default: green }
+              - { label: "Small label above the title", name: eyebrow, widget: string, required: false }
+              - { label: "Badge highlight (e.g. $5)", name: badgeHighlight, widget: string, required: false }
+              - { label: "Badge text", name: badgeText, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Title, second line (colored)", name: titleAccent, widget: string, required: false }
+              - { label: "Text", name: body, widget: text, required: false }
+              - { label: "Main button text", name: primaryLabel, widget: string, required: false }
+              - { label: "Main button link", name: primaryUrl, widget: string, required: false }
+              - { label: "Second button text", name: secondaryLabel, widget: string, required: false }
+              - { label: "Second button link", name: secondaryUrl, widget: string, required: false }
+          - label: "Statistics bar"
+            name: stats
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            hint: "Also shown on the Consulting page."
+            fields:
+              - { label: "Number", name: value, widget: string }
+              - { label: "Text", name: label, widget: string }
+          - label: "Services section"
+            name: services
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - label: "Services"
+                name: items
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Icon (emoji)", name: icon, widget: string, required: false }
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Description", name: description, widget: text }
+                  - { label: "Tag", name: tag, widget: string, required: false }
+                  - { label: "Highlighted (dark card)", name: featured, widget: boolean, default: false }
+                  - { label: "Link (page)", name: url, widget: string, required: false }
+          - label: "Coaching section"
+            name: coaching
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - label: "Coaching types"
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields: &card
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Text", name: body, widget: text }
+          - label: "HR 101 section"
+            name: hr101
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - { label: "Key points", name: points, widget: list, field: { label: "Point", name: point, widget: string } }
+              - { label: "Card title", name: cardTitle, widget: string }
+              - { label: "Card intro", name: cardIntro, widget: text, required: false }
+              - { label: "Topics", name: topics, widget: list, field: { label: "Topic", name: topic, widget: string } }
+              - { label: "Link text", name: linkLabel, widget: string, required: false }
+              - { label: "Link", name: linkUrl, widget: string, required: false }
+          - label: "Why work with us"
+            name: why
+            widget: object
+            hint: "Also shown on the About page."
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - { label: "Reasons", name: items, widget: list, summary: "{{fields.title}}", fields: *card }
+
+      - name: coaching
+        label: "Coaching"
+        file: src/content/pages/coaching.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - &hero
+            label: "Top banner"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Small label above the title", name: eyebrow, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Title, second line (colored)", name: titleAccent, widget: string, required: false }
+              - { label: "Text", name: body, widget: text, required: false }
+              - { label: "Main button text", name: primaryLabel, widget: string, required: false, hint: "Leave empty to hide the button." }
+              - { label: "Main button link", name: primaryUrl, widget: string, required: false, hint: "e.g. /book, /quote, /contact" }
+              - { label: "Second button text", name: secondaryLabel, widget: string, required: false }
+              - { label: "Second button link", name: secondaryUrl, widget: string, required: false }
+          - label: "Coaching types"
+            name: types
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - label: "Types"
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Text", name: body, widget: text }
+                  - { label: "Who it is for", name: forWho, widget: list, required: false, field: { label: "Item", name: item, widget: string } }
+          - label: "How it works"
+            name: steps
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Steps", name: items, widget: list, summary: "{{fields.title}}", fields: *card }
+
+      - name: hr-101
+        label: "HR 101 for Leaders"
+        file: src/content/pages/hr-101.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - *hero
+          - label: "What you will learn"
+            name: outcomes
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - { label: "Points", name: points, widget: list, field: { label: "Point", name: point, widget: string } }
+          - label: "Topics card"
+            name: topics
+            widget: object
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - { label: "Topics", name: items, widget: list, field: { label: "Topic", name: topic, widget: string } }
+          - label: "Formats"
+            name: formats
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Formats", name: items, widget: list, summary: "{{fields.title}}", fields: *card }
+
+      - name: consulting
+        label: "HR + Business Consulting"
+        file: src/content/pages/consulting.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - *hero
+          - label: "Services"
+            name: services
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Intro", name: intro, widget: text, required: false }
+              - label: "Services"
+                name: items
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Icon (emoji)", name: icon, widget: string, required: false }
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Description", name: description, widget: text }
+                  - { label: "Tag", name: tag, widget: string, required: false }
+          - label: "Ways to work together"
+            name: engage
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Options", name: items, widget: list, summary: "{{fields.title}}", fields: *card }
+          - label: "Case study"
+            name: caseStudy
+            widget: object
+            fields:
+              - { label: "Show on the page", name: show, widget: boolean, default: false }
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Blocks", name: items, widget: list, summary: "{{fields.title}}", fields: *card }
+
+      - name: about
+        label: "About"
+        file: src/content/pages/about.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - *hero
+          - label: "Story"
+            name: story
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Photo", name: photo, widget: image, required: false }
+              - { label: "Photo description (for screen readers)", name: photoAlt, widget: string, required: false }
+              - { label: "Text", name: body, widget: markdown }
+          - label: "The name"
+            name: name
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Text", name: body, widget: markdown }
+          - label: "Credentials"
+            name: credentials
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Credentials", name: items, widget: list, summary: "{{fields.title}}", fields: *card }
+
+      - name: book
+        label: "Book a call"
+        file: src/content/pages/book.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - *hero
+          - label: "Types of call"
+            name: options
+            widget: list
+            summary: "{{fields.title}} ({{fields.duration}}, {{fields.price}})"
+            fields:
+              - { label: "Short id (used in links, e.g. /book#coaching)", name: id, widget: string }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Duration", name: duration, widget: string }
+              - { label: "Price", name: price, widget: string }
+              - { label: "Description", name: body, widget: text }
+              - { label: "Cal.com link", name: calLink, widget: string, required: false, hint: "Copy the event link from Cal.com, e.g. https://cal.com/treeoflife/fit-call. Empty = shows the message below." }
+          - { label: "Message when booking is not set up", name: notConfigured, widget: text }
+          - { label: "Side box title", name: asideTitle, widget: string }
+          - { label: "Side box text", name: asideBody, widget: markdown }
+
+      - name: quote
+        label: "Request a quote"
+        file: src/content/pages/quote.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - *hero
+          - { label: "Industries (dropdown)", name: industries, widget: list, field: { label: "Industry", name: industry, widget: string } }
+          - { label: "Company sizes (dropdown)", name: employeeRanges, widget: list, field: { label: "Size", name: size, widget: string } }
+          - { label: "Services (checkboxes)", name: services, widget: list, field: { label: "Service", name: service, widget: string } }
+          - { label: "Button text", name: submitLabel, widget: string }
+          - { label: "Thank-you title", name: successTitle, widget: string }
+          - { label: "Thank-you text", name: successBody, widget: text }
+          - { label: "Side box title", name: asideTitle, widget: string }
+          - { label: "Side box text", name: asideBody, widget: markdown }
+
+      - name: contact
+        label: "Contact"
+        file: src/content/pages/contact.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - *hero
+          - { label: "Topics (dropdown)", name: interests, widget: list, field: { label: "Topic", name: topic, widget: string } }
+          - { label: "Button text", name: submitLabel, widget: string }
+          - { label: "Thank-you title", name: successTitle, widget: string }
+          - { label: "Thank-you text", name: successBody, widget: text }
+          - { label: "Side box title", name: asideTitle, widget: string }
+          - { label: "Side box text", name: asideBody, widget: markdown }
+          - label: "FAQ"
+            name: faq
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - label: "Questions"
+                name: items
+                widget: list
+                summary: "{{fields.question}}"
+                fields:
+                  - { label: "Question", name: question, widget: string }
+                  - { label: "Answer", name: answer, widget: text }
+
+      - name: privacy
+        label: "Privacy Policy"
+        file: src/content/pages/privacy.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - { label: "Title", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: string }
+          - { label: "Effective date", name: effectiveDate, widget: string }
+          - { label: "Text", name: body, widget: markdown }
+
+      - name: blog-page
+        label: "Blog (list page)"
+        file: src/content/pages/blog.json
+        fields:
+          - *seoTitle
+          - *seoDescription
+          - *hero
+          - { label: "Message when there are no articles", name: emptyMessage, widget: string }
+
+  # ═════════════════ BLOG ═════════════════
+  - name: blog
+    label: "Blog articles"
+    label_singular: "Article"
+    icon: edit_note
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}}"
+    fields:
+      - { label: "Title", name: title, widget: string }
+      - { label: "Date", name: date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { label: "Short summary (list + Google)", name: description, widget: text, required: false }
+      - { label: "Cover image", name: image, widget: image, required: false }
+      - { label: "Draft (hidden from the site)", name: draft, widget: boolean, default: false }
+      - { label: "Article", name: body, widget: markdown }
+
+  # ═════════════════ SITE-WIDE ═════════════════
+  - name: settings
+    label: "Site-wide"
+    icon: settings
+    files:
+      - name: site
+        label: "Contact, footer, offer, call-to-action"
+        file: src/content/site.json
+        fields:
+          - { label: "Business name", name: name, widget: string }
+          - { label: "Footer text", name: footerTagline, widget: text }
+          - { label: "Email", name: email, widget: string }
+          - { label: "Location", name: location, widget: string, required: false }
+          - { label: "Response time", name: responseTime, widget: string }
+          - label: "Social links"
+            name: socials
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Name", name: label, widget: string }
+              - { label: "Link", name: url, widget: string }
+          - label: "$5 intro offer box (Home + Coaching)"
+            name: introOffer
+            widget: object
+            fields:
+              - { label: "Show the offer", name: show, widget: boolean, default: true }
+              - { label: "Small label", name: eyebrow, widget: string }
+              - { label: "Headline", name: headline, widget: string }
+              - { label: "Text", name: body, widget: text }
+              - { label: "Text above the price", name: priceLabel, widget: string, required: false }
+              - { label: "Price", name: price, widget: string }
+              - { label: "Text under the price", name: per, widget: string, required: false }
+              - { label: "Button text", name: buttonLabel, widget: string }
+              - { label: "Button link", name: buttonUrl, widget: string }
+          - label: "Call-to-action band (bottom of pages)"
+            name: ctaBand
+            widget: object
+            fields:
+              - { label: "Small label", name: label, widget: string, required: false }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Text", name: body, widget: text }
+              - { label: "Main button text", name: primaryLabel, widget: string }
+              - { label: "Main button link", name: primaryUrl, widget: string }
+              - { label: "Second button text", name: secondaryLabel, widget: string, required: false }
+              - { label: "Second button link", name: secondaryUrl, widget: string, required: false }
+      - name: testimonials
+        label: "Testimonials"
+        file: src/content/testimonials.json
+        fields:
+          - { label: "Small label", name: label, widget: string, required: false }
+          - { label: "Title", name: title, widget: string }
+          - label: "Testimonials"
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Quote", name: quote, widget: text }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Role, company", name: role, widget: string, required: false }
+              - { label: "Placeholder (shown faded)", name: placeholder, widget: boolean, default: false }

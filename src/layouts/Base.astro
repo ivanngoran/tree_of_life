@@ -1,0 +1,111 @@
+---
+import '../styles/site.css';
+import site from '../content/site.json';
+import CtaBand from '../components/CtaBand.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  showCta?: boolean;
+}
+const { title, description = '', showCta = true } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, Astro.site).href;
+
+const nav = [
+  { label: 'Coaching', url: '/coaching' },
+  { label: 'HR 101', url: '/hr-101' },
+  { label: 'Consulting', url: '/consulting' },
+  { label: 'About', url: '/about' },
+  { label: 'Blog', url: '/blog' },
+  { label: 'Contact', url: '/contact' },
+];
+const isCurrent = (url: string) => (path === url || path.startsWith(url + '/') ? 'page' : undefined);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonical} />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Main">
+    <a href="/" class="nav-logo" aria-label={`${site.name} home`}>
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="10" r="5" fill="#449C90" opacity="0.8" />
+        <rect x="15" y="14" width="2" height="12" rx="1" fill="#449C90" opacity="0.6" />
+        <path d="M8 20 Q16 14 24 20" stroke="#449C90" stroke-width="1.5" fill="none" opacity="0.5" />
+      </svg>
+      {site.name}
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      {nav.map((item) => <li><a href={item.url} aria-current={isCurrent(item.url)}>{item.label}</a></li>)}
+      <li><a href="/book" class="nav-book" aria-current={isCurrent('/book')}>Book a call</a></li>
+      <li><a href="/quote" class="nav-cta" aria-current={isCurrent('/quote')}>Get a Quote</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <slot />
+    {showCta && <CtaBand />}
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">{site.name}</div>
+        <div class="footer-tagline">{site.footerTagline}</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="/coaching">Coaching</a></li>
+          <li><a href="/hr-101">HR 101 for Leaders</a></li>
+          <li><a href="/consulting">HR + Business Consulting</a></li>
+          <li><a href="/book">Book a call</a></li>
+          <li><a href="/quote">Request a quote</a></li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.socials.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+          <li><a href="/privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© {year} {site.name.replace(/\.$/, '')}. All rights reserved.</div>
+      {site.location && <div class="footer-copy">{site.location}</div>}
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const nav = document.querySelector('.site-nav');
+    btn?.addEventListener('click', () => {
+      const open = nav!.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
+  </script>
+</body>
+</html>

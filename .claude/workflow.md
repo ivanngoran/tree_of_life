@@ -17,7 +17,7 @@ Attendre le feu vert. Exception : micro-correction évidente
 ## Étape 3 — Modifier petit
 - Un sujet à la fois, fichiers strictement nécessaires.
 - Ne jamais casser : formulaires Netlify, conversion de fuseau horaire,
-  navigation, `styles.css` / `main.js` partagés.
+  navigation (`src/layouts/Base.astro`), styles partagés (`src/styles/site.css`), éditeur `/admin`.
 - Contenu du site en anglais ; échanges avec le propriétaire en français.
 
 ## Étape 4 — Vérifier avant de proposer de pousser

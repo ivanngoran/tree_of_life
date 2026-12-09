@@ -1,0 +1,14 @@
+---
+/** Hidden success box, revealed when the page loads with ?ok=1 (set by the form's action). */
+const { title, body } = Astro.props as { title: string; body: string };
+---
+<div class="form-success" id="form-success" role="status" hidden>
+  <strong>{title}</strong>
+  <p>{body}</p>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get('ok') === '1') {
+    const box = document.getElementById('form-success');
+    if (box) { box.hidden = false; box.scrollIntoView({ block: 'center' }); }
+  }
+</script>

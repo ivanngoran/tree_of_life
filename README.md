@@ -1,53 +1,50 @@
 # Tree of Life Consulting, LLC — Website
 
-Static marketing site for Tree of Life Consulting: whole-person coaching and
-practical HR / business consulting. No build step, no framework — plain HTML,
-one shared stylesheet and one shared script, deployed on Netlify.
+Marketing site for Tree of Life Consulting: HR consulting, coaching, and
+HR 101 for Leaders. Built with **Astro**, content editable by the owner in
+**Sveltia CMS** (`/admin`), bookings through **Cal.com**, forms through
+**Netlify Forms**, hosted on **Netlify**.
 
-## Stack
-
-- Static HTML (8 pages), `styles.css`, `main.js`
-- Forms via **Netlify Forms** (contact, guide, booking) + honeypot spam trap
-- Hosting via **Netlify**, config in `netlify.toml`
-
-## Structure
+## Where things live
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Home (hero, services, founder, testimonials, lead magnet, how it works) |
-| `about.html` | Founder story, name, credentials |
-| `coaching.html` | 1:1 coaching packages |
-| `programs.html` | Group programs (Lead and Belong, CQ team workshop) |
-| `consulting.html` | HR & business consulting + case study |
-| `contact.html` | Contact form (`contact`) |
-| `booking.html` | In-app booking form (`booking`): date, time slot, auto-detected timezone stored as UTC (`utc_datetime`), phone with country code, country/city/region |
-| `privacy.html` | Privacy policy |
-| `assets/` | Logos and icons (PNG) shared by all pages |
-| `styles.css` / `main.js` | Shared styles and behaviour (preloader, scroll reveal, mobile menu) |
-| `netlify.toml` | Publish dir, security headers, cache rules |
-| `robots.txt` / `sitemap.xml` | SEO (`https://treeoflife-consulting.com`) |
+| `src/content/pages/*.json` | Text of each page (edited from `/admin`) |
+| `src/content/site.json` | Site-wide: email, socials, footer, $5 offer box, bottom call-to-action |
+| `src/content/testimonials.json` | Testimonials (shown on Home, Coaching, Consulting) |
+| `src/content/blog/*.md` | Blog articles |
+| `src/pages/` | Page templates (`index`, `coaching`, `hr-101`, `consulting`, `about`, `quote`, `book`, `contact`, `privacy`, `blog/`) |
+| `src/layouts/Base.astro` | Header, menu, footer shared by every page |
+| `src/styles/site.css` | All styles (from the homepage redesign mockup) |
+| `public/admin/` | Sveltia CMS (`index.html`) and its settings (`config.yml`) |
+| `public/assets/`, `public/uploads/` | Logos, and images uploaded from the editor |
+| `netlify.toml` | Build, headers, redirects from old addresses |
 
-## Local preview
+## Forms and booking
 
-Any static server works, from the repo root:
+- `contact` (`/contact`) and `quote` (`/quote`) are Netlify Forms
+  (`data-netlify="true"` + hidden `form-name` + `bot-field` honeypot).
+  Success message shown via `?ok=1`.
+- `/book` embeds Cal.com. Each type of call has its own Cal.com link, set in
+  the editor (Pages → Book a call). Empty link = fallback message with email.
+
+## Content editor (Sveltia CMS)
+
+1. On Netlify: create a GitHub OAuth app and add it under
+   *Site configuration → Access & security → OAuth → GitHub*.
+2. Open `https://<site>/admin`, click *Sign in with GitHub*.
+   The editor needs write access to this repository.
+3. Each save is a commit on the branch set in `public/admin/config.yml`
+   (`backend.branch`); Netlify rebuilds the site in about a minute.
+
+## Local development
 
 ```bash
-python -m http.server 8000
-# then open http://localhost:8000
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # output in dist/
 ```
-
-Note: Netlify Forms submissions only work on the deployed site, not locally.
-
-## Deploy on Netlify
-
-1. Connect this repo in Netlify (no build command, publish directory `.`).
-2. After deploy, check **Forms** — `contact`, `guide` and `booking` must be listed as active.
-3. Enable form notification emails and the spam filter in site settings.
-4. Add the custom domain `treeoflife-consulting.com` and enable HTTPS (DNS as instructed by Netlify).
-
-Success handling is in-page via query params: `?ok=1` (contact),
-`?guide=ok` (guide), `?booked=1` (booking).
 
 ## License
 
-© 2026 Tree of Life Consulting, LLC. All rights reserved.
+© Tree of Life Consulting, LLC. All rights reserved.

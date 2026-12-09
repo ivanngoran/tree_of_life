@@ -1,0 +1,9 @@
+{
+  "label": "Client stories",
+  "title": "What clients are saying",
+  "items": [
+    { "quote": "Your testimonial will go here. Share what working with Tree of Life Consulting meant for your business or your growth.", "name": "Client Name", "role": "Title, Company", "placeholder": true },
+    { "quote": "Your testimonial will go here. Share what working with Tree of Life Consulting meant for your business or your growth.", "name": "Client Name", "role": "Title, Company", "placeholder": true },
+    { "quote": "Your testimonial will go here. Share what working with Tree of Life Consulting meant for your business or your growth.", "name": "Client Name", "role": "Title, Company", "placeholder": true }
+  ]
+}

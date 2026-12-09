@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import IntroOffer from '../components/IntroOffer.astro';
+import Testimonials from '../components/Testimonials.astro';
+import page from '../content/pages/coaching.json';
+const { types, steps } = page;
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero hero={page.hero} />
+
+  <section class="coaching-section">
+    <div class="section-label">{types.label}</div>
+    <h2 class="section-title" style="color: #fff">{types.title}</h2>
+    <p class="section-sub" style="color: rgba(224,242,233,0.72)">{types.intro}</p>
+    <div class="coaching-grid">
+      {types.items.map((c) => (
+        <div class="coaching-card">
+          <h3 class="coaching-card-title">{c.title}</h3>
+          <div class="coaching-card-body">{c.body}</div>
+          {c.forWho?.length > 0 && <ul>{c.forWho.map((w) => <li>{w}</li>)}</ul>}
+        </div>
+      ))}
+    </div>
+    <IntroOffer />
+  </section>
+
+  <section class="section-alt">
+    <div class="section-label">{steps.label}</div>
+    <h2 class="section-title">{steps.title}</h2>
+    <div class="card-grid">
+      {steps.items.map((s, i) => (
+        <div class="plain-card">
+          <div class="step-num" aria-hidden="true">{i + 1}</div>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Testimonials />
+</Base>

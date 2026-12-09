@@ -1,0 +1,45 @@
+{
+  "seoTitle": "HR + Business Consulting | Tree of Life Consulting",
+  "seoDescription": "HR compliance, best practices, employee productivity, and process improvement. 25 years of real-world HR experience for businesses of all sizes.",
+  "hero": {
+    "eyebrow": "HR + Business Consulting",
+    "title": "HR that protects your business",
+    "titleAccent": "and supports your people.",
+    "body": "From I-9 compliance and wage and hour audits to employee relations and leadership development, we bring 25 years of real-world HR experience to businesses of all sizes.",
+    "primaryLabel": "Request a quote",
+    "primaryUrl": "/quote",
+    "secondaryLabel": "Book a free call",
+    "secondaryUrl": "/book"
+  },
+  "services": {
+    "label": "What we do",
+    "title": "Services built around your business",
+    "intro": "We listen first. Every engagement is tailored to what your business actually needs, not a package you have to fit yourself into.",
+    "items": [
+      { "icon": "🛡️", "name": "HR Compliance", "description": "I-9 and onboarding, worker classification, wage and hour, documentation. We align your policies with the laws that apply to you, before small gaps become expensive findings.", "tag": "Risk" },
+      { "icon": "🎯", "name": "HR Best Practices", "description": "Connect your HR strategy to your business goals. Build a hiring, performance, and culture foundation that limits exposure and supports growth.", "tag": "Strategy" },
+      { "icon": "💡", "name": "HR + Business Consulting", "description": "Employee relations, underperformance, leadership development, turnover, payroll providers, role clarity. Guidance grounded in 25 years across diverse industries.", "tag": "Advisory" },
+      { "icon": "📈", "name": "Employee Productivity", "description": "Low output is rarely a motivation problem. We help you find the real cause and address it in a way that respects both the business and the people doing the work.", "tag": "Performance" },
+      { "icon": "⚙️", "name": "Process Improvement", "description": "We map how work actually flows, then remove the waste, friction, and gaps that slow your team down.", "tag": "Operations" }
+    ]
+  },
+  "engage": {
+    "label": "How to work with us",
+    "title": "One call, one project, or an ongoing partner.",
+    "items": [
+      { "title": "A quick consult", "body": "A knowledgeable second set of eyes on an HR or people question that cannot wait." },
+      { "title": "A scoped project", "body": "A defined piece of work with a clear deliverable: an audit, a policy build, an onboarding system, a process fix." },
+      { "title": "Long-term HR partner", "body": "Ongoing support, a set number of hours a month, so your systems stay healthy as you grow." }
+    ]
+  },
+  "caseStudy": {
+    "show": false,
+    "label": "Case study",
+    "title": "Building HR infrastructure for a growing care provider.",
+    "items": [
+      { "title": "The situation", "body": "A supported-living provider was growing fast on systems that had not kept up. Hiring, onboarding, and time tracking lived in scattered places, and a few compliance gaps carried real wage and hour risk." },
+      { "title": "What we did", "body": "Built onboarding and hiring workflows, corrected worker classification and pay practices, closed the gaps between scheduling and payroll, and replaced a manual matching process with a proper system." },
+      { "title": "The result", "body": "A cleaner, defensible HR foundation the team can run day to day, with the biggest risks addressed before they became findings." }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Tree of Life Consulting, LLC.",
+  "footerTagline": "HR, coaching, and leadership support for businesses of all sizes. We are here to help no matter how small or significant your needs are.",
+  "email": "info@treeoflife-consulting.com",
+  "location": "Minneola, Florida",
+  "responseTime": "We respond within 48 hours.",
+  "socials": [
+    { "label": "Instagram", "url": "https://www.instagram.com/treeoflifeconsulting/" },
+    { "label": "Facebook", "url": "https://www.facebook.com/TreeofLifeConsulting" },
+    { "label": "Twitter / X", "url": "https://twitter.com/TreeOLifeLLC" }
+  ],
+  "introOffer": {
+    "show": true,
+    "eyebrow": "Limited availability",
+    "headline": "First 4 sessions at $5 each. Includes a free 30-min fit call.",
+    "body": "I am building coaching hours as part of my professional development. You get full, dedicated sessions at a fraction of the cost. 10 spots total.",
+    "priceLabel": "full session rate",
+    "price": "$5",
+    "per": "per session",
+    "buttonLabel": "Claim a spot",
+    "buttonUrl": "/book#intro-offer"
+  },
+  "ctaBand": {
+    "label": "Get started",
+    "title": "Ready to talk?",
+    "body": "Tell us what you are working through. We will get back to you within 48 hours.",
+    "primaryLabel": "Book a free fit call",
+    "primaryUrl": "/book",
+    "secondaryLabel": "Request a quote",
+    "secondaryUrl": "/quote"
+  }
+}
